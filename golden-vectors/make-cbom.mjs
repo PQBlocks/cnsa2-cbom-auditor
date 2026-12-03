@@ -3,7 +3,7 @@
 // CBOM.  This is a *reference shape* for the architect, not product code: it is
 // derived only from the independent oracle output and the schema fields named in
 // the brief (§3.4).  Validate with:
-//   /home/hunt/.hermes/factory-env/bin/python -c "import json,jsonschema; \
+//   python3 -c "import json,jsonschema; \
 //     jsonschema.validate(json.load(open('golden-vectors/expected/sample-cbom.json')), \
 //     json.load(open('brief/references/cyclonedx-bom-1.6.schema.json')))"
 import { readFileSync, writeFileSync } from 'node:fs';
