@@ -10,7 +10,7 @@
   "homepage": "https://pqblocks.github.io/packages/cnsa2-cbom-auditor/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/PQBlocks/cnsa2-cbom-auditor.git"
+    "url": "git+https://github.com/PQBlocks/cnsa2-cbom-auditor.git"
   },
   "bugs": {
     "url": "https://github.com/PQBlocks/cnsa2-cbom-auditor/issues"
@@ -37,9 +37,9 @@
   ],
   "main": "lib/index.js",
   "bin": {
-    "cnsa2-cbom-audit": "./bin/pqblocks-cnsa-evidence",
-    "cnsa2-cbom": "./bin/pqblocks-cnsa-evidence",
-    "pqblocks-cnsa-evidence": "./bin/pqblocks-cnsa-evidence"
+    "cnsa2-cbom-audit": "bin/pqblocks-cnsa-evidence",
+    "cnsa2-cbom": "bin/pqblocks-cnsa-evidence",
+    "pqblocks-cnsa-evidence": "bin/pqblocks-cnsa-evidence"
   },
   "scripts": {
     "test": "node --test"
