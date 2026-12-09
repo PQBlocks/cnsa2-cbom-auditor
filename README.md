@@ -116,43 +116,21 @@ The CLI follows standard POSIX exit status conventions:
 The package provides a clean, synchronous and asynchronous programmatic JavaScript/TypeScript API:
 
 ```javascript
-const {
-  scan,
-  scanToCbom,
-  scanTarget,
-  generateCbom,
-  verifyCbom,
-  compareCboms,
-  classify
-} = require('@pqblocks/cnsa2-cbom-auditor');
+import pkg from '@pqblocks/cnsa2-cbom-auditor';
 
-// 1. Scan a directory of certificates
-async function runAudit() {
-  const result = await scanToCbom('./golden-vectors', {
-    maxFiles: 1000,
-    failOn: 'disallowed'
-  });
+const { generateCbom, verifyCbom, classify } = pkg;
 
-  console.log('Total Assets Found:', result.summary.total);
-  console.log('Compliant Assets:', result.summary.compliant);
-  console.log('Disallowed Assets:', result.summary.disallowed);
+// 1. Classify a classical RSA-2048 key against NSA CNSA 2.0 / NIST IR 8547
+const verdict = classify({
+  type: 'spki',
+  oid: '1.2.840.113549.1.1.1',
+  keyBytes: 256,
+});
 
-  // 2. Access the CycloneDX 1.6 BOM object
-  const bom = result.bom;
-  console.log('CycloneDX BOM Format:', bom.bomFormat); // "CycloneDX"
-  console.log('Spec Version:', bom.specVersion);       // "1.6"
-
-  // 3. Verify the generated CBOM
-  const verification = verifyCbom(bom);
-  console.log('CBOM Valid against Schema:', verification.valid);
-
-  // 4. Classify an individual asset
-  const sampleAsset = result.assets[0];
-  const verdict = classify(sampleAsset);
-  console.log(`Asset ${sampleAsset.file}: status=${verdict.verdict}, reason=${verdict.reason}`);
-}
-
-runAudit().catch(console.error);
+// 2. Construct and validate a CycloneDX 1.6 CBOM document
+const bom = await generateCbom([], { timestamp: '2026-01-01T00:00:00Z' });
+const check = verifyCbom(bom);
+console.log('RSA-2048:', verdict.verdict, '| CBOM:', bom.bomFormat, bom.specVersion, '| Valid:', check.valid);
 ```
 
 ### API Reference Table
