@@ -4,6 +4,8 @@
 [![Status](https://img.shields.io/badge/status-Stable-059669.svg)](https://pqblocks.github.io)
 [![CycloneDX](https://img.shields.io/badge/CycloneDX-1.6%20CBOM-blue.svg)](https://cyclonedx.org)
 [![NIST FIPS](https://img.shields.io/badge/NIST-FIPS%20203%20%7C%20204%20%7C%20205-purple.svg)](https://csrc.nist.gov)
+[![npm version](https://img.shields.io/npm/v/@pqblocks/cnsa2-cbom-auditor.svg)](https://www.npmjs.com/package/@pqblocks/cnsa2-cbom-auditor)
+[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/cnsa2-cbom-auditor/)
 
 > CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and delta comparator enforcing NSA CNSA 2.0 and NIST Post-Quantum Cryptography transition timelines.
 
@@ -36,6 +38,8 @@ Install via npm:
 ```bash
 npm install @pqblocks/cnsa2-cbom-auditor
 ```
+
+Package & documentation: [npm (`@pqblocks/cnsa2-cbom-auditor`)](https://www.npmjs.com/package/@pqblocks/cnsa2-cbom-auditor) · [PQBlocks Docs](https://pqblocks.github.io/packages/cnsa2-cbom-auditor/)
 
 Or install globally to use the CLI directly:
 
