@@ -147,6 +147,46 @@ console.log('RSA-2048:', verdict.verdict, '| CBOM:', bom.bomFormat, bom.specVers
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+    TARGET["Target Path (PEM / DER / Certs / Keys)"] --> SCAN["scan.js (listAssetFiles & parseAssetFile)"]
+    SCAN --> PEM["pem.js / der.js (splitPemBlocks & parseDer)"]
+    PEM --> PARSE["Parsers: x509.js (parseCert), spki.js (parseSpki), pkcs8.js (parsePrivateKey), jwk.js (parseJwk)"]
+    PARSE --> CLS["classify.js (classifyAsset + constants.js OID_TABLE)"]
+    CLS --> FIND["findings.js (emitFindings)"]
+    CLS --> CBOM["cbom.js (generateCbom + metadata.js + deterministic.js)"]
+    FIND --> CBOM
+    CBOM --> VERIFY["verify.js (verifyCbom via AJV CycloneDX 1.6 Schema)"]
+    CBOM --> COMP["compare.js (compareCboms DeltaReport)"]
+```
+
+```mermaid
+sequenceDiagram
+    participant Caller as "CLI / API Caller"
+    participant Scan as "scan.js (scanToCbom)"
+    participant Parsers as "x509 / spki / pkcs8"
+    participant Classify as "classify.js (classifyAsset)"
+    participant CBOM as "cbom.js (generateCbom / validateCbom)"
+    participant Compare as "verify.js / compare.js"
+
+    Caller->>Scan: scanToCbom(targetPath, opts)
+    Scan->>Parsers: parseCert / parseSpki / parsePrivateKey
+    Parsers-->>Scan: normalized asset descriptors (OIDs, keyBytes, paramSet)
+    Scan->>Classify: classifyAsset(asset)
+    Classify-->>Scan: verdict (compliant / deprecated / disallowed / unknown)
+    Scan->>CBOM: generateCbom(assets, opts)
+    CBOM->>CBOM: validateCbom via AJV & deterministic.finalizeCbom
+    CBOM-->>Caller: { bom, assets, summary }
+    opt verify or compare
+        Caller->>Compare: verifyCbom(bom, opts) or compareCboms(before, after)
+        Compare-->>Caller: { valid, bom, findings } or { added, removed, changed }
+    end
+```
+
+---
+
 ## Standards Conformance
 
 * **NSA CNSA 2.0**: Enforces Algorithm Suite 2.0 requirements for national security systems.
